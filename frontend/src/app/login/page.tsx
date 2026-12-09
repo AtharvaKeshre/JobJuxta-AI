@@ -5,6 +5,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { Mail, Lock, Eye, EyeOff, ArrowRight, Loader2, Sparkles, Target, ListChecks } from "lucide-react";
 import NavBar from "@/src/components/NavBar";
+import GoogleSignInButton from "@/src/components/GoogleSignInButton";
 import ForgotPasswordModal from "./forgot-password"; // Import the modal
 import { container, fadeUp } from "@/src/lib/motion";
 import axios from "axios";
@@ -198,6 +199,27 @@ const LogIn: React.FC = () => {
                                 )}
                             </motion.button>
                         </motion.form>
+
+                        <motion.div variants={fadeUp} className="mt-6">
+                            <div className="relative flex items-center justify-center my-4">
+                                <div className="w-full border-t border-gray-700/70" />
+                                <span className="bg-gray-900/80 px-3 text-xs uppercase tracking-wider text-gray-400">
+                                    or
+                                </span>
+                                <div className="w-full border-t border-gray-700/70" />
+                            </div>
+                            <GoogleSignInButton
+                                text="signin_with"
+                                onError={(msg) => {
+                                    setSuccess(null);
+                                    setError(msg);
+                                }}
+                                onSuccess={(msg) => {
+                                    setError(null);
+                                    setSuccess(msg);
+                                }}
+                            />
+                        </motion.div>
 
                         <motion.p variants={fadeUp} className="mt-6 text-sm text-center text-gray-400">
                             Don&apos;t have an account yet?{" "}

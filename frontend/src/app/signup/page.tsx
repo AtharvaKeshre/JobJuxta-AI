@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { Button } from "@/src/components/Button";
 import NavBar from "@/src/components/NavBar";
+import GoogleSignInButton from "@/src/components/GoogleSignInButton";
 import axios from "axios";
 
 const SignUp: React.FC = () => {
@@ -261,6 +262,28 @@ const SignUp: React.FC = () => {
                 </svg>
               </Button>
             </form>
+
+            <div className="mt-6">
+              <div className="relative flex items-center justify-center my-4">
+                <div className="w-full border-t border-gray-700" />
+                <span className="bg-black px-3 text-xs uppercase tracking-wider text-gray-400">
+                  or
+                </span>
+                <div className="w-full border-t border-gray-700" />
+              </div>
+              <GoogleSignInButton
+                accountType={accountType}
+                text="signup_with"
+                onError={(msg) => {
+                  setSuccess(null);
+                  setError(msg);
+                }}
+                onSuccess={(msg) => {
+                  setError(null);
+                  setSuccess(msg);
+                }}
+              />
+            </div>
           </div>
         </div>
       </div>
